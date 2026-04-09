@@ -28,26 +28,27 @@ public class CategoryRecommendationResponse {
   /**
    * データラッパークラス
    *
-   * <p>おすすめ商品リストを含む。
+   * <p>注目商品リストと併売アクセサリ推奨リストを含む。
    */
   @Data
   @Builder
   @NoArgsConstructor
   @AllArgsConstructor
   public static class DataWrapper {
-    private List<RecommendedProduct> recommendations;
+    private List<FeaturedProduct> featuredProducts;
+    private List<BundleRecommendation> bundleRecommendations;
   }
 
   /**
-   * おすすめ商品DTO
+   * 注目商品DTO
    *
-   * <p>おすすめ商品の情報を表すDTO。
+   * <p>カテゴリ内のおすすめ商品情報を表すDTO。
    */
   @Data
   @Builder
   @NoArgsConstructor
   @AllArgsConstructor
-  public static class RecommendedProduct {
+  public static class FeaturedProduct {
     private Long productId;
     private String productName;
     private String description;
@@ -56,5 +57,21 @@ public class CategoryRecommendationResponse {
     private String modelName;
     private List<String> imageUrls;
     private String recommendationReason;
+  }
+
+  /**
+   * 併売アクセサリ推奨DTO
+   *
+   * <p>端末IDと組み合わせ可能なアクセサリIDを表すDTO。
+   */
+  @Data
+  @Builder
+  @NoArgsConstructor
+  @AllArgsConstructor
+  public static class BundleRecommendation {
+    private Long deviceProductId;
+    private Long accessoryProductId;
+    private String accessoryName;
+    private BigDecimal accessoryPrice;
   }
 }

@@ -6,6 +6,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -99,6 +100,35 @@ class GlobalExceptionHandlerTest {
     assertThat(response.getBody().getSuccess()).isFalse();
     assertThat(response.getBody().getErrorCode()).isEqualTo("TYPE_MISMATCH");
     assertThat(response.getBody().getMessage()).contains("page");
+  }
+
+  @Test
+  @DisplayName("InvalidFilterException: 422レスポンスを返す")
+  void handleInvalidFilterException() {
+    InvalidFilterException ex =
+        new InvalidFilterException("フィルタ値のバリデーションに失敗しました", List.of("sortパラメータが不正です: invalidSort"));
+
+    ResponseEntity<ErrorResponse> response = handler.handleInvalidFilterException(ex);
+
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_ENTITY);
+    assertThat(response.getBody()).isNotNull();
+    assertThat(response.getBody().getSuccess()).isFalse();
+    assertThat(response.getBody().getErrorCode()).isEqualTo("INVALID_FILTER");
+    assertThat(response.getBody().getMessage()).contains("フィルタ値のバリデーションに失敗しました");
+    assertThat(response.getBody().getFieldErrors()).isNotEmpty();
+  }
+
+  @Test
+  @DisplayName("InvalidFilterException: 単一メッセージコンストラクタ")
+  void handleInvalidFilterException_singleMessage() {
+    InvalidFilterException ex = new InvalidFilterException("priceMinはpriceMax以下である必要があります");
+
+    ResponseEntity<ErrorResponse> response = handler.handleInvalidFilterException(ex);
+
+    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNPROCESSABLE_ENTITY);
+    assertThat(response.getBody()).isNotNull();
+    assertThat(response.getBody().getSuccess()).isFalse();
+    assertThat(response.getBody().getErrorCode()).isEqualTo("INVALID_FILTER");
   }
 
   @Test
