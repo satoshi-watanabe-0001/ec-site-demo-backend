@@ -3,6 +3,7 @@ package com.example.ec.exception;
 import jakarta.validation.ConstraintViolationException;
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
@@ -180,6 +181,35 @@ public class GlobalExceptionHandler {
             .build();
 
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+  }
+
+  /**
+   * フィルタ値不正例外を処理する
+   *
+   * @param ex 例外
+   * @return エラーレスポンス
+   */
+  @ExceptionHandler(InvalidFilterException.class)
+  public ResponseEntity<ErrorResponse> handleInvalidFilterException(InvalidFilterException ex) {
+    log.warn("フィルタ値不正: {}", ex.getMessage());
+
+    List<String> details = ex.getDetails();
+    Map<String, String> fieldErrors = new HashMap<>();
+    for (int i = 0; i < details.size(); i++) {
+      fieldErrors.put("filter_" + i, details.get(i));
+    }
+
+    ErrorResponse response =
+        ErrorResponse.builder()
+            .success(false)
+            .errorCode("INVALID_FILTER")
+            .message(ex.getMessage())
+            .fieldErrors(fieldErrors)
+            .timestamp(Instant.now())
+            .requestId(UUID.randomUUID().toString())
+            .build();
+
+    return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(response);
   }
 
   /**

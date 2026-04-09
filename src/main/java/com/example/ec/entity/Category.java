@@ -38,6 +38,18 @@ public class Category {
   @Column(name = "lead_text", columnDefinition = "TEXT")
   private String leadText;
 
+  @Column(name = "banner_title", length = 200)
+  private String bannerTitle;
+
+  @Column(name = "banner_image_url", columnDefinition = "TEXT")
+  private String bannerImageUrl;
+
+  @Column(name = "banner_cta_label", length = 100)
+  private String bannerCtaLabel;
+
+  @Column(name = "banner_cta_url", columnDefinition = "TEXT")
+  private String bannerCtaUrl;
+
   @Column(name = "display_order", nullable = false)
   private Integer displayOrder;
 

@@ -52,6 +52,15 @@ public class Product {
   @JoinColumn(name = "category_code", nullable = false)
   private Category category;
 
+  @Column(name = "campaign_price", precision = 10, scale = 2)
+  private BigDecimal campaignPrice;
+
+  @Column(name = "installment_months")
+  private Integer installmentMonths;
+
+  @Column(name = "installment_monthly", precision = 10, scale = 2)
+  private BigDecimal installmentMonthly;
+
   @Column(name = "is_active", nullable = false)
   private Boolean isActive;
 
